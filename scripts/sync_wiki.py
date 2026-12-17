@@ -1,5 +1,6 @@
-# Copyright (c) 2026 Lucas dos Santos Lima e Pedro Henrique Gomes Lückeroth.
-# Licenciado sob a Licença MIT (ver arquivo LICENSE na raiz do repositório).
+# Copyright (c) 2026 Lucas Lima (Back-end, Infraestrutura, Bancos de Dados e Cloud)
+# e Pedro Lückeroth (Front-end). Todos os direitos reservados (All Rights Reserved).
+# Permitidos leitura e modificação para fins acadêmicos; proibidos redistribuição e uso comercial.
 
 """Sincroniza os documentos de docs/ para o formato da GitHub Wiki.
 
