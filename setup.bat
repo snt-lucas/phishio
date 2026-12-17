@@ -1,3 +1,7 @@
+REM Copyright (c) 2026 Lucas Lima (Back-end, Infraestrutura, Bancos de Dados e Cloud)
+REM e Pedro Lückeroth (Front-end). Todos os direitos reservados (All Rights Reserved).
+REM Permitidos leitura e modificação para fins acadêmicos; proibidos redistribuição e uso comercial.
+
 REM Script de inicializacao e configuracao do ambiente Phishio para Windows.
 @echo off
 chcp 65001 > nul
