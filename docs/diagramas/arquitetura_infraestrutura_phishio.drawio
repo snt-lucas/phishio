@@ -1,0 +1,162 @@
+<mxfile host="65bd71144e">
+    <diagram id="arquitetura-infraestrutura-phishio" name="Arquitetura C4/Cloud Horizontal">
+        <mxGraphModel dx="1367" dy="545" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1880" pageHeight="560" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="diag-title" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=17;fontStyle=1;fontColor=#0f172a;" value="Phishio — Arquitetura de Implantação e Fluxo de Dados" vertex="1">
+                    <mxGeometry height="28" width="520" x="24" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="diag-subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11.5;fontColor=#475569;" value="TCC PUC Minas • Extensão Chrome (Manifest V3) + FastAPI / Docker + Tiered Storage Local + Google Cloud Firestore" vertex="1">
+                    <mxGeometry height="22" width="760" x="24" y="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone-client" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;dashed=1;dashPattern=6 4;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#15803d;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;" value="Client Side — Google Chrome (Manifest V3)" vertex="1">
+                    <mxGeometry height="424" width="320" x="24" y="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-content" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#86efac;strokeWidth=1.5;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;Content Script&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#15803d;font-weight:600;&quot;&gt;[extension/content.js]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;document_idle • Higieniza DOM (remove 8 tags) sob demanda&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="72" width="280" x="44" y="104" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-sw" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#86efac;strokeWidth=1.5;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;Service Worker&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#15803d;font-weight:600;&quot;&gt;[extension/background.js]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Handshake URL-First • Timeouts (10s / 15s) e badges&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="76" width="280" x="44" y="218" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-popup" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#86efac;strokeWidth=1.5;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;Popup UI e Consentimento LGPD&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#15803d;font-weight:600;&quot;&gt;[popup.js • welcome.js]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Alertas visuais • Crowdsourcing (+1 / -1) e aceite LGPD&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="76" width="280" x="44" y="350" as="geometry"/>
+                </mxCell>
+                <mxCell id="note-chrome-storage" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;strokeWidth=1;fontFamily=Segoe UI;fontSize=10.5;fontColor=#475569;align=center;verticalAlign=middle;" value="&lt;b style=&quot;color:#334155;&quot;&gt;chrome.storage.local:&lt;/b&gt; lgpdConsent, protectionActive,&lt;br&gt;status_&amp;lt;tabId&amp;gt;, voted_&amp;lt;url&amp;gt;, totalAvaliacoes" vertex="1">
+                    <mxGeometry height="44" width="280" x="44" y="436" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone-cloud" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;dashed=1;dashPattern=6 4;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#1d4ed8;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;" value="Cloud Infrastructure — VM Linux / Docker (Ubuntu)" vertex="1">
+                    <mxGeometry height="424" width="889" x="423" y="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-nginx" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93c5fd;strokeWidth=1.5;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;Proxy Reverso HTTPS&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#1d4ed8;font-weight:600;&quot;&gt;[Nginx / DuckDNS]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Terminação TLS&lt;br&gt;TRUSTED_PROXIES&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="90" width="156" x="443" y="211" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone-docker" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93c5fd;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#1e40af;verticalAlign=top;align=center;spacingTop=6;spacingLeft=10;" value="Container Docker — API Backend (Python 3.10 • FastAPI / Uvicorn)" vertex="1">
+                    <mxGeometry height="378" width="362" x="660" y="102" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-fastapi" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#93c5fd;strokeWidth=1.2;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;API FastAPI&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#1d4ed8;font-weight:600;&quot;&gt;[runtime/main.py]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;/check_url • /reportar_url • /registrar_consentimento • anti-IP Spoofing&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="76" width="280" x="696" y="148" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-search" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#fcd34d;strokeWidth=1.2;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;Motor Vetorial&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#b45309;font-weight:600;&quot;&gt;[SearchEngine.py • Linguistic.py]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;PLN (BeautifulSoup + NLTK PT-BR) • TF-IDF Top 20 • Cosseno (&amp;gt; 0.4 / &amp;gt; 0.75)&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="86" width="280" x="696" y="284" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-geolocator" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1.2;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;Geolocalização Offline&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#475569;font-weight:600;&quot;&gt;[GeoLocator.py]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Resolução local de IP (is_private_ip + geoip2)&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="78" width="280" x="696" y="388" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone-tiered" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;dashed=1;dashPattern=5 3;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#b45309;verticalAlign=top;align=center;spacingTop=6;" value="Tiered Storage Local (data/)" vertex="1">
+                    <mxGeometry height="254" width="210" x="1079" y="218" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-tiered-index" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fcd34d;strokeWidth=1.2;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=5;" value="&lt;b style=&quot;font-size:12.5px;color:#0f172a;&quot;&gt;Hot / Warm / Cold Index&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#b45309;font-weight:600;&quot;&gt;[RAM • SQLite • SSD]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#475569;&quot;&gt;norms.json + LRU 10k&lt;br&gt;idf_warm.db (SQLite)&lt;br&gt;postings.bin • document_map.json&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="100" width="182" x="1093" y="249" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-geoip-audit" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fcd34d;strokeWidth=1.2;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=5;" value="&lt;b style=&quot;font-size:12.5px;color:#0f172a;&quot;&gt;GeoIP e Auditoria&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#475569;font-weight:600;&quot;&gt;[Arquivos Locais]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#475569;&quot;&gt;GeoLite2-City.mmdb (MaxMind)&lt;br&gt;audit_votes.log (America/Sao_Paulo)&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="84" width="182" x="1093" y="371" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone-gcp" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#ea580c;dashed=1;dashPattern=6 4;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#c2410c;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;" value="Google Cloud Platform — Persistência Gerenciada" vertex="1">
+                    <mxGeometry height="424" width="446" x="1410" y="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-firestore" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fdba74;strokeWidth=1.5;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" value="&lt;b style=&quot;font-size: 13px; color: rgb(15, 23, 42);&quot;&gt;Google Cloud Firestore&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px; color: rgb(194, 65, 12); font-weight: 600;&quot;&gt;[NoSQL Gerenciado • AsyncClient]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11px; color: rgb(71, 85, 105);&quot;&gt;Service Account (runtime/secrets) • Pool HTTP 100 conexões&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="76" width="406" x="1430" y="134" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-col-reputacao" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fed7aa;strokeWidth=1.2;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=8;" value="&lt;b style=&quot;font-size: 12px; color: rgb(15, 23, 42);&quot;&gt;reputacao_urls_v2&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11px; color: rgb(71, 85, 105);&quot;&gt;Chave SHA-256(url) • verificado_sistema, score_vetorial e consenso (&amp;gt;= 15 phishing / &amp;lt; 0 safe)&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="74" width="406" x="1430" y="232" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-col-reports" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fed7aa;strokeWidth=1.2;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=8;" value="&lt;b style=&quot;font-size: 12px; color: rgb(15, 23, 42);&quot;&gt;reports_geolocalizados&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11px; color: rgb(71, 85, 105);&quot;&gt;Votos colaborativos (+1 / -1), estado, cidade, país e timestamp&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="68" width="406" x="1430" y="318" as="geometry"/>
+                </mxCell>
+                <mxCell id="card-col-consent" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fed7aa;strokeWidth=1.2;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=8;" value="&lt;b style=&quot;font-size: 12px; color: rgb(15, 23, 42);&quot;&gt;user_consent&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11px; color: rgb(71, 85, 105);&quot;&gt;Auditoria LGPD anonimizada (ip_hash SHA-256 com salt + IP mascarado)&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="68" width="406" x="1430" y="398" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-1-cs-sw" edge="1" parent="1" source="card-content" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#334155;fontFamily=Segoe UI;fontSize=11;fontStyle=1;fontColor=#0f172a;labelBackgroundColor=#f0fdf4;endArrow=classic;endFill=1;" target="card-sw" value="1. URL / DOM">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-7-sw-popup" edge="1" parent="1" source="card-sw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#334155;fontFamily=Segoe UI;fontSize=11;fontStyle=1;fontColor=#0f172a;labelBackgroundColor=#f0fdf4;startArrow=classic;startFill=1;endArrow=classic;endFill=1;" target="card-popup" value="7. Alertas e reporte">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-2-sw-nginx" edge="1" parent="1" source="card-sw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#334155;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#0f172a;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;" target="card-nginx" value="2. HTTPS POST">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-3-nginx-api" edge="1" parent="1" source="card-nginx" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#334155;fontFamily=Segoe UI;fontSize=11;fontStyle=1;fontColor=#0f172a;labelBackgroundColor=#eff6ff;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" target="card-fastapi" value="3. Forward&lt;br&gt;:8000">
+                    <mxGeometry relative="1" x="0.0981" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="619" y="256"/>
+                            <mxPoint x="619" y="174.6"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-4-api-firestore" edge="1" parent="1" source="card-fastapi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#15803d;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#15803d;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="card-firestore" value="4. Cache HIT / Veredito / Consenso e LGPD">
+                    <mxGeometry relative="1" x="0.1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-5a-api-search" edge="1" parent="1" source="card-fastapi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#b45309;fontFamily=Segoe UI;fontSize=11;fontStyle=1;fontColor=#b45309;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;" target="card-search" value="5a. Cache MISS (asyncio.to_thread)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-5b-search-tiered" edge="1" parent="1" source="card-search" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;dashed=1;dashPattern=5 3;strokeColor=#b45309;fontFamily=Segoe UI;fontSize=11;fontStyle=1;fontColor=#b45309;labelBackgroundColor=#eff6ff;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="card-tiered-index" value="5b. IDF + seek">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-6a-api-geo" edge="1" parent="1" source="card-fastapi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.6;strokeColor=#475569;fontFamily=Segoe UI;fontSize=10.5;fontStyle=1;fontColor=#475569;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=0;exitY=0.78;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="card-geolocator" value="6a. IP reporte">
+                    <mxGeometry relative="1" x="-0.089" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="649" y="207.3"/>
+                            <mxPoint x="649" y="432"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-6b-geo-local" edge="1" parent="1" source="card-geolocator" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.6;dashed=1;dashPattern=5 3;strokeColor=#475569;fontFamily=Segoe UI;fontSize=11;fontStyle=1;fontColor=#475569;labelBackgroundColor=#eff6ff;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="card-geoip-audit" value="6b. GeoLite2">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="1" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend-bar" parent="1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#e2e8f0;strokeWidth=1;" value="" vertex="1">
+                    <mxGeometry height="38" width="1832" x="24" y="506" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-title" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#0f172a;" value="Legenda:" vertex="1">
+                    <mxGeometry height="24" width="65" x="40" y="513" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-line-main" edge="1" parent="1" style="endArrow=classic;endFill=1;html=1;strokeWidth=2;strokeColor=#334155;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="120" y="525" as="sourcePoint"/>
+                        <mxPoint x="165" y="525" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend-lbl-main" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;" value="Fluxo principal HTTPS / HTTP" vertex="1">
+                    <mxGeometry height="24" width="175" x="172" y="513" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-line-hit" edge="1" parent="1" style="endArrow=classic;endFill=1;startArrow=classic;startFill=1;html=1;strokeWidth=2;strokeColor=#15803d;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="370" y="525" as="sourcePoint"/>
+                        <mxPoint x="415" y="525" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend-lbl-hit" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11;fontColor=#15803d;fontStyle=1;" value="Cache HIT / Persistência Firestore" vertex="1">
+                    <mxGeometry height="24" width="205" x="422" y="513" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-line-miss" edge="1" parent="1" style="endArrow=classic;endFill=1;html=1;strokeWidth=1.8;strokeColor=#b45309;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="650" y="525" as="sourcePoint"/>
+                        <mxPoint x="695" y="525" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend-lbl-miss" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11;fontColor=#b45309;fontStyle=1;" value="Cache MISS / Motor Vetorial TF-IDF" vertex="1">
+                    <mxGeometry height="24" width="220" x="702" y="513" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-line-local" edge="1" parent="1" style="endArrow=classic;endFill=1;html=1;strokeWidth=1.8;dashed=1;dashPattern=5 3;strokeColor=#475569;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="945" y="525" as="sourcePoint"/>
+                        <mxPoint x="990" y="525" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend-lbl-local" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11;fontColor=#475569;" value="Leitura local offline (RAM / SQLite / SSD / GeoLite2)" vertex="1">
+                    <mxGeometry height="24" width="305" x="997" y="513" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-box-zone" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;dashed=1;dashPattern=4 3;strokeWidth=1.5;" value="" vertex="1">
+                    <mxGeometry height="16" width="26" x="1330" y="517" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-lbl-zone" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;" value="Limite de hospedagem / rede (Cliente • VM Cloud • GCP)" vertex="1">
+                    <mxGeometry height="24" width="340" x="1364" y="513" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

@@ -1,0 +1,122 @@
+<mxfile host="app.diagrams.net" modified="2026-12-17T20:55:00.000Z" agent="Phishio" version="24.7.17" type="device">
+  <diagram id="arquitetura-dados-tiered-storage" name="Arquitetura de Dados (Tiered Storage)">
+    <mxGraphModel dx="1420" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="580" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Cabeçalho -->
+        <mxCell id="diag-title" value="Phishio — Arquitetura de Dados em Camadas (Tiered Storage)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=17;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="24" y="8" width="560" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="diag-subtitle" value="TCC PUC Minas • Estratégia de Economia de RAM do SearchEngine (Hot Layer RAM -&amp;gt; Warm Layer SQLite -&amp;gt; Cold Layer SSD)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11.5;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="24" y="34" width="760" height="22" as="geometry"/>
+        </mxCell>
+
+        <!-- Contêiner Principal: Motor de Busca (SearchEngine) -->
+        <mxCell id="zone-engine" value="Motor de Busca — SearchEngine (runtime/core/SearchEngine.py • runtime/core/Config.py)" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#0f172a;verticalAlign=top;align=left;spacingTop=8;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="24" y="68" width="1712" height="444" as="geometry"/>
+        </mxCell>
+
+        <!-- Camada 1: RAM (Hot Layer) -->
+        <mxCell id="zone-hot" value="Camada 1: RAM — Hot Layer (Acesso em Microssegundos)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;dashed=1;dashPattern=6 4;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#b91c1c;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="48" y="106" width="466" height="366" as="geometry"/>
+        </mxCell>
+        <mxCell id="card-lru-idf" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;Cache LRU de Pesos IDF&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#b91c1c;font-weight:600;&quot;&gt;[@lru_cache(maxsize=10000) • get_idf_weight]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Armazena os 10.000 termos mais frequentes em memória&lt;br&gt;para cálculo TF-IDF em tempo O(1)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fca5a5;strokeWidth=1.5;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="68" y="144" width="426" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="card-norms" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;Normas L2 em RAM (self.doc_norms)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#b91c1c;font-weight:600;&quot;&gt;[data/norms.json • _carregar_json_ram + gc.collect()]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Pré-carregado na inicialização da API para compor&lt;br&gt;o denominador da Similaridade do Cosseno (fallback 1.0)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fca5a5;strokeWidth=1.5;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="68" y="248" width="426" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="card-lru-url" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;Cache LRU de URLs&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#b91c1c;font-weight:600;&quot;&gt;[@lru_cache(maxsize=10000) • get_document_url]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Mantém até 10.000 mapeamentos doc_id -&amp;gt; URL&lt;br&gt;para respostas paginadas do método buscar()&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fca5a5;strokeWidth=1.5;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="68" y="352" width="426" height="96" as="geometry"/>
+        </mxCell>
+
+        <!-- Camada 2: SSD / SQLite (Warm Layer) -->
+        <mxCell id="zone-warm" value="Camada 2: SSD / SQLite — Warm Layer (Índice de Termos e Offsets)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;dashed=1;dashPattern=6 4;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#b45309;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="634" y="106" width="486" height="366" as="geometry"/>
+        </mxCell>
+        <mxCell id="card-sqlite-db" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;Banco Unificado idf_warm.db&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#b45309;font-weight:600;&quot;&gt;[data/idf_warm.db • sqlite3 check_same_thread=False]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Tabela idf_table indexada por idx_term (B-Tree em SSD):&lt;br&gt;pesos IDF e ponteiros de localização física no arquivo binário&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fcd34d;strokeWidth=1.5;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="654" y="144" width="446" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="card-sqlite-schema" value="&lt;b style=&quot;font-size:12px;color:#0f172a;&quot;&gt;Esquema da Tabela: idf_table (índice idx_term)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155;&quot;&gt;• &lt;b&gt;term&lt;/b&gt; (TEXT PRIMARY KEY) — Radical stemmed PT-BR&lt;br&gt;• &lt;b&gt;weight&lt;/b&gt; (REAL) — Peso estatístico IDF do termo&lt;br&gt;• &lt;b&gt;offset&lt;/b&gt; (INTEGER) — Deslocamento em bytes em postings.bin&lt;br&gt;• &lt;b&gt;length&lt;/b&gt; (INTEGER) — Tamanho exato do payload JSON em bytes&lt;/span&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fde68a;strokeWidth=1.2;fontFamily=Segoe UI;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="654" y="256" width="446" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="note-sqlite-usage" value="&lt;b style=&quot;color:#92400e;&quot;&gt;Papel em tempo de execução:&lt;/b&gt; responde a Cache MISS do LRU (&lt;i&gt;SELECT weight&lt;/i&gt;)&lt;br&gt;e fornece &lt;i&gt;(offset, length)&lt;/i&gt; apenas para os Top 20 termos da consulta." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#f59e0b;strokeWidth=1;fontFamily=Segoe UI;fontSize=11;fontColor=#78350f;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="654" y="382" width="446" height="66" as="geometry"/>
+        </mxCell>
+
+        <!-- Camada 3: SSD / Binário e Streaming (Cold Layer) -->
+        <mxCell id="zone-cold" value="Camada 3: SSD / Binário e Streaming — Cold Layer (Acesso Direto)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;dashed=1;dashPattern=6 4;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#1d4ed8;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="106" width="472" height="366" as="geometry"/>
+        </mxCell>
+        <mxCell id="card-postings-bin" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;Arquivo Binário postings.bin&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#1d4ed8;font-weight:600;&quot;&gt;[data/postings.bin • open('rb') + threading.Lock()]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Listas de ocorrências {doc_id: tf} em JSON UTF-8 compacto.&lt;br&gt;Leitura thread-safe O(1) via seek(offset) + read(length),&lt;br&gt;eliminando a carga do índice completo na RAM.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93c5fd;strokeWidth=1.5;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="144" width="432" height="144" as="geometry"/>
+        </mxCell>
+        <mxCell id="card-doc-map" value="&lt;b style=&quot;font-size:13px;color:#0f172a;&quot;&gt;Mapa de Documentos document_map.json&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#1d4ed8;font-weight:600;&quot;&gt;[data/document_map.json • Streaming ijson.kvitems]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Mapeamento completo doc_id -&amp;gt; URL mantido em disco.&lt;br&gt;Consultado em fluxo sob demanda apenas quando há&lt;br&gt;Cache MISS no LRU de URLs (método buscar).&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93c5fd;strokeWidth=1.5;fontFamily=Segoe UI;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="312" width="432" height="136" as="geometry"/>
+        </mxCell>
+
+        <!-- Conectores / Fluxos -->
+        <mxCell id="edge-1-lru-sqlite" value="1. Cache MISS&lt;br&gt;(SELECT weight)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#b91c1c;fontFamily=Segoe UI;fontSize=11;fontStyle=1;fontColor=#b91c1c;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;" edge="1" parent="1" source="card-lru-idf" target="card-sqlite-db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-2-sqlite-bin" value="2. Top 20 termos&lt;br&gt;(seek offset, length)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#b45309;fontFamily=Segoe UI;fontSize=11;fontStyle=1;fontColor=#b45309;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.33;entryDx=0;entryDy=0;" edge="1" parent="1" source="card-sqlite-db" target="card-postings-bin">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-3-lru-docmap" value="3. Cache MISS URL (streaming incremental via ijson.kvitems)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;dashed=1;dashPattern=5 3;strokeColor=#475569;fontFamily=Segoe UI;fontSize=11;fontStyle=1;fontColor=#334155;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="card-lru-url" target="card-doc-map">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="281" y="492"/>
+              <mxPoint x="1476" y="492"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Legenda Horizontal -->
+        <mxCell id="legend-bar" value="" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#e2e8f0;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="24" y="524" width="1712" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-title" value="Legenda:" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="532" width="65" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-hot" value="" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;dashed=1;dashPattern=4 3;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="118" y="536" width="24" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-lbl-hot" value="Hot Layer (RAM • microssegundos)" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11;fontColor=#b91c1c;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="148" y="532" width="210" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-warm" value="" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;dashed=1;dashPattern=4 3;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="380" y="536" width="24" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-lbl-warm" value="Warm Layer (SQLite em SSD • B-Tree)" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11;fontColor=#b45309;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="532" width="230" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-cold" value="" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;dashed=1;dashPattern=4 3;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="665" y="536" width="24" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-lbl-cold" value="Cold Layer (Binário O(1) / Streaming SSD)" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11;fontColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="695" y="532" width="250" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-line-solid" value="" style="endArrow=classic;endFill=1;html=1;strokeWidth=2;strokeColor=#b45309;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="975" y="544" as="sourcePoint"/>
+            <mxPoint x="1020" y="544" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-lbl-solid" value="Fluxo principal de consulta TF-IDF / Cosseno" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1028" y="532" width="265" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-line-dashed" value="" style="endArrow=classic;endFill=1;html=1;strokeWidth=1.8;dashed=1;dashPattern=5 3;strokeColor=#475569;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1315" y="544" as="sourcePoint"/>
+            <mxPoint x="1360" y="544" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-lbl-dashed" value="Resolução sob demanda (paginação buscar)" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="1368" y="532" width="275" height="24" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
