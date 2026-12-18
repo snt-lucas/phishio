@@ -69,6 +69,7 @@ deploy_phishio.sh
 setup_pessoal.bat
 extension/overlay.css.bkp
 infra
+artigo/
 
 # Exceptions (Do not ignore these)
 !/extension/manifest.json
