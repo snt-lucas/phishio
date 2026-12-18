@@ -496,10 +496,11 @@ def build_home_page(pages: list[WikiPageSpec], repo: str, branch: str) -> str:
             "## Referências do Repositório",
             "",
             f"- [README principal]({repo_base}/blob/{branch}/README.md)",
+            f"- [Registro de Alterações (CHANGELOG)]({repo_base}/blob/{branch}/CHANGELOG.md)",
             f"- [Documentação de origem (docs/)]({repo_base}/tree/{branch}/docs)",
             f"- [Site do Projeto]({PROJECT_SITE_URL})",
             f"- [Releases publicadas]({repo_base}/releases)",
-            f"- [Licença MIT (LICENSE)]({repo_base}/blob/{branch}/LICENSE)",
+            f"- [Licença e Propriedade Intelectual]({repo_base}/blob/{branch}/LICENSE)",
             "",
         ]
     )
@@ -536,9 +537,10 @@ def build_sidebar_page(pages: list[WikiPageSpec], repo: str, branch: str) -> str
             "#### Repositório",
             f"- [Código-fonte]({repo_base})",
             f"- [README]({repo_base}/blob/{branch}/README.md)",
+            f"- [CHANGELOG]({repo_base}/blob/{branch}/CHANGELOG.md)",
             f"- [Site do Projeto]({PROJECT_SITE_URL})",
             f"- [Releases]({repo_base}/releases)",
-            f"- [Licença MIT]({repo_base}/blob/{branch}/LICENSE)",
+            f"- [Licença]({repo_base}/blob/{branch}/LICENSE)",
             "",
         ]
     )
@@ -558,9 +560,10 @@ def build_footer_page(repo: str, branch: str) -> str:
     license_url = f"https://github.com/{repo}/blob/{branch}/LICENSE"
     docs_url = f"https://github.com/{repo}/tree/{branch}/docs"
     return (
-        "Phishio (TCC PUC Minas) — Autoria de Lucas dos Santos Lima e Pedro Henrique "
-        "Gomes Lückeroth, sob orientação do Prof. Sinaide Nunes Bezerra. "
-        f"Distribuído sob a Licença MIT ([LICENSE]({license_url})). "
+        "Phishio (TCC PUC Minas) — Autoria de Pedro Henrique Gomes Lückeroth e Lucas "
+        "dos Santos Lima, sob orientação do Prof. Sinaide Nunes Bezerra. "
+        "Todos os direitos reservados; leitura e modificação permitidas apenas para fins "
+        f"acadêmicos ([LICENSE]({license_url})). "
         f"Sincronizado automaticamente a partir de [`docs/`]({docs_url}).\n"
     )
 

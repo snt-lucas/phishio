@@ -1,0 +1,79 @@
+# Copyright (c) 2026 Lucas Lima (Back-end, Infraestrutura, Bancos de Dados e Cloud)
+# e Pedro Lückeroth (Front-end). Todos os direitos reservados (All Rights Reserved).
+# Permitidos leitura e modificação para fins acadêmicos; proibidos redistribuição e uso comercial.
+#
+# Contrato do Workflow:
+# - Mantém docs/ como fonte única de verdade (Single Source of Truth) para a GitHub Wiki.
+# - Dispara em push para main (docs/**, scripts/sync_wiki.py ou este workflow) e workflow_dispatch.
+# - Requer que a aba Wiki do repositório tenha sido inicializada com uma primeira página no GitHub.
+
+name: Sincronizar Documentação com GitHub Wiki
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "docs/**"
+      - "scripts/sync_wiki.py"
+      - ".github/workflows/sync-wiki.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: phishio-sync-wiki
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sincronizar-wiki:
+    name: Sincronizar docs/ para GitHub Wiki
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Baixar Repositório Principal
+        uses: actions/checkout@v4
+
+      - name: Baixar Repositório da GitHub Wiki
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: _wiki_checkout
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validar Geração da Wiki (Dry-Run)
+        run: |
+          python scripts/sync_wiki.py \
+            --dry-run \
+            --docs-dir docs \
+            --repo "${{ github.repository }}" \
+            --branch "main"
+
+      - name: Gerar Páginas da Wiki a partir de docs/
+        run: |
+          python scripts/sync_wiki.py \
+            --docs-dir docs \
+            --wiki-dir _wiki_checkout \
+            --repo "${{ github.repository }}" \
+            --branch "main"
+
+      - name: Publicar Alterações na Wiki (se houver mudanças)
+        env:
+          SHORT_SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$(git -C _wiki_checkout status --porcelain)" ]; then
+            echo "[INFO] Nenhuma alteração na Wiki para publicar."
+            exit 0
+          fi
+
+          git -C _wiki_checkout config user.name "github-actions[bot]"
+          git -C _wiki_checkout config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C _wiki_checkout add -A
+          git -C _wiki_checkout commit -m "docs(wiki): sincronizar documentacao a partir de ${SHORT_SHA:0:7}"
+          git -C _wiki_checkout push origin HEAD
